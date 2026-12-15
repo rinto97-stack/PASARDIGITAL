@@ -55,7 +55,7 @@ const DATA_DEMO = {
     pengelola: "MTs PN 2 Keerom",
     wa_admin: "6281344181361",
     ticker_pengumuman: "Belanja produk warga Distrik Skanto sekaligus mendukung operasional pendidikan di MTs PN 2 Keerom.",
-    link_form_penjual: "https://wa.me/6281344181361?text=Assalamualaikum%20Admin%20MTs%20PN%202%20Keerom,%20saya%20ingin%20mendaftar%20jualan%20di%20PasarSkanto.",
+    link_form_penjual: "https://forms.gle/MyqTJbHJ7t9eT3gU9",
     link_form_kurir: "https://wa.me/6281344181361?text=Assalamualaikum%20Admin%20MTs%20PN%202%20Keerom,%20saya%20ingin%20mendaftar%20sebagai%20Ojek/Kurir%20Skanto.",
     pesan_transparansi_mts: "Seluruh pendapatan dari penyewaan banner iklan dan produk unggulan dialokasikan 100% untuk menunjang operasional dan fasilitas belajar siswa-siswi MTs PN 2 Keerom."
   },

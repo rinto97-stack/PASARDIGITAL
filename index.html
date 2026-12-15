@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PasarSkanto" />
+
+  <title>PasarSkanto — Belanja Dekat, Dukung MTs PN 2 Keerom</title>
+  <meta name="description" content="Katalog kuliner, hasil kebun, sembako, jasa tukang, dan ojek lokal khusus Distrik Skanto, Keerom. Dikelola untuk kemajuan MTs PN 2 Keerom." />
+
+  <!-- OPEN GRAPH: PRATINJAU WHATSAPP & FACEBOOK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="PasarSkanto • MTs PN 2 Keerom" />
+  <meta property="og:title" content="PasarSkanto — Belanja Produk Warga Skanto & Dukung MTs PN 2 Keerom" />
+  <meta property="og:description" content="Cari makanan, sayur segar, sembako, tukang, hingga ojek lokal di Distrik Skanto. Pesan langsung via WhatsApp penjual!" />
+  <meta property="og:image" content="og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- ICON & PWA MANIFEST -->
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BAR PENGUMUMAN BERJALAN (TICKER) -->
+  <div class="ticker-bar" role="region" aria-label="Pengumuman">
+    <span class="ticker-badge">INFO</span>
+    <div class="ticker-track">
+      <p id="ticker-text">Belanja produk warga Distrik Skanto sekaligus mendukung operasional pendidikan di MTs PN 2 Keerom.</p>
+    </div>
+  </div>
+
+  <!-- HEADER UTAMA (STICKY TOP) -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <div class="brand-logo" aria-hidden="true">PS</div>
+          <div>
+            <h1 id="header-title" class="brand-name">PasarSkanto</h1>
+            <p id="header-subtitle" class="brand-sub">Dikelola untuk Kemajuan MTs PN 2 Keerom</p>
+          </div>
+        </div>
+        <span id="connection-status" class="status-pill status-demo" title="Status sumber data">Mode Demo</span>
+      </div>
+
+      <!-- PENCARIAN & FILTER KAMPUNG -->
+      <div class="search-filter-row">
+        <div class="search-box">
+          <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Cari nasi kuning, sayur, tukang, toko..."
+            aria-label="Cari produk atau toko di Skanto"
+          />
+          <button type="button" id="clear-search-btn" class="clear-btn hidden" aria-label="Hapus pencarian">&times;</button>
+        </div>
+
+        <div class="kampung-box">
+          <select id="kampung-filter" aria-label="Pilih Kampung di Distrik Skanto">
+            <option value="Semua">Semua Kampung</option>
+            <option value="Skanto">Skanto</option>
+            <option value="Jaifuri (Arso 3)">Jaifuri (Arso 3)</option>
+            <option value="Alang-Alang Raya (Arso 4)">Alang-Alang Raya (Arso 4)</option>
+            <option value="Wiantre (Arso 5)">Wiantre (Arso 5)</option>
+            <option value="Intaimelyan (Arso 9)">Intaimelyan (Arso 9)</option>
+            <option value="Naramben (Arso 10)">Naramben (Arso 10)</option>
+            <option value="Wulukubun (Arso 11)">Wulukubun (Arso 11)</option>
+            <option value="Traimelyan (Arso 12)">Traimelyan (Arso 12)</option>
+            <option value="Arsopura">Arsopura</option>
+            <option value="Gudang Garam">Gudang Garam</option>
+            <option value="Saefen 42">Saefen 42</option>
+            <option value="Walma">Walma</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container main-content">
+
+    <!-- ==========================================
+         TAB 1: BERANDA (KATALOG & BANNER IKLAN)
+    =========================================== -->
+    <section id="tab-beranda" class="tab-section active">
+
+      <!-- HERO BANNER SLIDER (SLOT IKLAN UTAMA) -->
+      <div class="hero-wrapper">
+        <div id="hero-slider" class="hero-slider" aria-label="Banner Iklan Utama">
+          <div id="hero-slider-track" class="hero-track"></div>
+        </div>
+        <div class="hero-footer-bar">
+          <div id="hero-dots" class="hero-dots"></div>
+          <a id="btn-pasang-iklan-hero" href="#" target="_blank" rel="noopener" class="pasang-iklan-link">
+            + Pasang Iklan di Sini
+          </a>
+        </div>
+      </div>
+
+      <!-- KATEGORI HORIZONTAL (SWIPE) -->
+      <nav class="category-scroll" aria-label="Kategori Produk">
+        <div id="category-bar" class="category-bar"></div>
+      </nav>
+
+      <!-- INFO JUMLAH PRODUK & RESET FILTER -->
+      <div class="catalog-meta">
+        <span id="product-count-info">Menampilkan produk warga Skanto</span>
+        <button type="button" id="active-filter-reset" class="reset-filter-btn hidden">Reset Filter</button>
+      </div>
+
+      <!-- GRID PRODUK (2 KOLOM HP, 4 KOLOM DESKTOP) -->
+      <div id="product-grid" class="product-grid"></div>
+
+      <!-- TAMPILAN JIKA PENCARIAN KOSONG -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>Produk belum ditemukan</h3>
+        <p>Coba kata kunci lain atau ubah pilihan kampung ke <strong>Semua Kampung</strong>.</p>
+        <button type="button" id="btn-empty-reset" class="btn btn-primary">Tampilkan Semua Produk</button>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         TAB 2: OJEK & KURIR LOKAL SKANTO
+    =========================================== -->
+    <section id="tab-kurir" class="tab-section">
+      <div class="section-card intro-banner">
+        <h2>Ojek &amp; Kurir Lokal Skanto</h2>
+        <p>Butuh antar pesanan makanan, belanjaan pasar, atau angkut hasil kebun antar-kampung? Hubungi langsung mitra kurir warga lokal di bawah ini.</p>
+        <div class="kurir-filter-row">
+          <label for="kurir-kampung-filter">Filter Pangkalan:</label>
+          <select id="kurir-kampung-filter">
+            <option value="Semua">Semua Kampung</option>
+            <option value="Skanto">Skanto</option>
+            <option value="Jaifuri (Arso 3)">Jaifuri (Arso 3)</option>
+            <option value="Alang-Alang Raya (Arso 4)">Alang-Alang Raya (Arso 4)</option>
+            <option value="Wiantre (Arso 5)">Wiantre (Arso 5)</option>
+            <option value="Intaimelyan (Arso 9)">Intaimelyan (Arso 9)</option>
+            <option value="Naramben (Arso 10)">Naramben (Arso 10)</option>
+            <option value="Wulukubun (Arso 11)">Wulukubun (Arso 11)</option>
+            <option value="Traimelyan (Arso 12)">Traimelyan (Arso 12)</option>
+            <option value="Arsopura">Arsopura</option>
+            <option value="Gudang Garam">Gudang Garam</option>
+            <option value="Saefen 42">Saefen 42</option>
+            <option value="Walma">Walma</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="kurir-list" class="kurir-grid"></div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: DAFTAR JUALAN / MITRA KURIR
+    =========================================== -->
+    <section id="tab-daftar" class="tab-section">
+      <div class="section-card">
+        <span class="pill-gold">GRATIS UNTUK WARGA SKANTO</span>
+        <h2>Jualan di PasarSkanto Tanpa Potongan Komisi</h2>
+        <p class="muted-text">Punya usaha kuliner, hasil kebun, warung sembako, jasa tukang, atau ojek motor di Distrik Skanto? Daftarkan usaha Anda agar mudah ditemukan tetangga.</p>
+
+        <div class="steps-box">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Isi Formulir Singkat (2 Menit)</strong>
+              <p>Siapkan 1 foto produk yang jelas, harga, dan nomor WhatsApp aktif.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Verifikasi Tim Admin MTs PN 2 Keerom</strong>
+              <p>Admin mengecek keaslian usaha warga agar pembeli merasa aman dari penipuan.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <strong>Terima Pesanan Langsung di WhatsApp</strong>
+              <p>Pembeli menghubungi WA Anda secara langsung. Pembayaran COD atau transfer langsung ke rekening Anda.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <a id="btn-form-penjual" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+            + Daftar Sebagai Penjual / UMKM
+          </a>
+          <a id="btn-form-kurir" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-block">
+            + Daftar Sebagai Ojek / Kurir Lokal
+          </a>
+          <a id="btn-wa-daftar-manual" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block">
+            Butuh Bantuan Daftar? Chat Admin MTs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: INFO MTs PN 2 KEEROM & PAKET IKLAN
+    =========================================== -->
+    <section id="tab-info" class="tab-section">
+      <div class="section-card mts-hero-card">
+        <span class="pill-emerald">UNIT USAHA PENDIDIKAN</span>
+        <h2>Tentang MTs PN 2 Keerom</h2>
+        <p><strong>MTs PN 2 Keerom</strong> merupakan madrasah tsanawiyah rintisan yang telah berjalan selama 5 tahun di Distrik Skanto, Kabupaten Keerom, berkomitmen mencetak generasi berakhlak dan melek teknologi.</p>
+        <div class="transparency-box">
+          <strong>Transparansi Pengelolaan Dana:</strong>
+          <p id="mts-transparansi-text">Seluruh pendapatan dari penyewaan banner iklan dan produk unggulan dialokasikan 100% untuk menunjang operasional dan fasilitas belajar siswa-siswi MTs PN 2 Keerom.</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>Pasang Iklan Usaha Anda di PasarSkanto</h3>
+        <p class="muted-text">Promosikan toko bangunan, bengkel, apotek, agen sembako, rumah makan, atau acara Anda langsung ke warga Skanto sambil beramal untuk pendidikan.</p>
+
+        <div class="rate-list">
+          <div class="rate-item">
+            <div>
+              <strong>Banner Utama (Hero Atas)</strong>
+              <p>Tampil paling atas saat warga membuka web. Desain dibantu tim siswa &amp; guru.</p>
+            </div>
+            <span class="rate-tag">Slot Utama</span>
+          </div>
+          <div class="rate-item">
+            <div>
+              <strong>Banner Sisipan Katalog</strong>
+              <p>Muncul di tengah daftar produk saat pembeli sedang mencari barang.</p>
+            </div>
+            <span class="rate-tag">Efektif</span>
+          </div>
+          <div class="rate-item">
+            <div>
+              <strong>Produk Unggulan (Sundul Atas)</strong>
+              <p>Produk UMKM tampil di baris paling atas dengan lencana emas &ldquo;Unggulan&rdquo;.</p>
+            </div>
+            <span class="rate-tag">Hemat</span>
+          </div>
+        </div>
+
+        <a id="btn-wa-iklan-mts" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+          Hubungi Admin Iklan MTs PN 2 Keerom
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH (BOTTOM BAR SEPERTI APLIKASI HP) -->
+  <nav class="bottom-nav" aria-label="Menu Utama">
+    <button type="button" class="nav-btn active" data-tab="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Beranda</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="kurir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="5.5" cy="17.5" r="2.5"></circle>
+        <circle cx="18.5" cy="17.5" r="2.5"></circle>
+        <path d="M15 6h4l3 5v6h-2M3 17.5V12l4-6h6v11.5"></path>
+      </svg>
+      <span>Ojek &amp; Kurir</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="daftar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>Daftar Jualan</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Info MTs</span>
+    </button>
+  </nav>
+
+  <!-- MODAL / POP-UP DETAIL PRODUK -->
+  <div id="product-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button type="button" id="modal-close" class="modal-close-btn" aria-label="Tutup detail produk">&times;</button>
+
+      <div class="modal-image-wrap">
+        <img id="modal-img" src="" alt="Foto Produk" />
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-badges" class="modal-badges"></div>
+        <h2 id="modal-title" class="modal-title">Nama Produk</h2>
+        <div id="modal-price" class="modal-price">Rp 0</div>
+
+        <div class="modal-meta-box">
+          <div class="meta-row">
+            <span class="meta-label">Penjual:</span>
+            <span id="modal-toko" class="meta-val">Nama Toko</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Kampung:</span>
+            <span id="modal-kampung" class="meta-val">Skanto</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Kategori:</span>
+            <span id="modal-kategori" class="meta-val">Kategori</span>
+          </div>
+        </div>
+
+        <div class="modal-desc-box">
+          <h4>Deskripsi Produk</h4>
+          <p id="modal-desc">Deskripsi produk lengkap.</p>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modal-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-lg">
+            Pesan via WhatsApp
+          </a>
+          <button type="button" id="modal-share-btn" class="btn btn-outline">
+            Bagikan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
